@@ -2,6 +2,10 @@
 
 **Kingdom Loader** is a *modloader* for **Kingdom Rush 6: Genesis (PC)** — game version 3.00.018.
 
+- Works on desktop (PC-Steam) only.
+- Developed for Kingdom Rush 6: Genesis 3.00.018**
+
+
 It is a single package that you install once in the game's folder, and it automatically loads its mods every time the game starts. Without it, each mod would need to be installed and managed separately.
 
 Kingdom Loader comes **bundled with 2 mods**:
@@ -22,10 +26,13 @@ Kingdom Loader comes **bundled with 2 mods**:
 
 ```
 %APPDATA%\kingdom_rush_genesis\
-|   KingdomLoader.lua
-|   KingdomLoaderConfig.lua
-|   mods\
-|   settings.lua
+├── mods
+│   ├── EHcamp.lua
+│   └── hero_damage_overlay.lua
+├── KingdomLoader.lua
+├── KingdomLoaderConfig.lua
+├── settings.lua
+└── Other files.*
 ```
 
 5. Open `settings.lua` in a text editor and find the `custom_script` line:
@@ -33,20 +40,30 @@ Kingdom Loader comes **bundled with 2 mods**:
    - If it doesn't, add `["custom_script"] = "KingdomLoader";` inside the `obj1` table.
    - There must be **exactly one** `custom_script` line.
 6. Launch the game. That's it — both mods are now active.
-
-To confirm: the campaign should show 3 hero slots (EHcamp), and a damage panel appears during battles (Hero Damage Overlay). In the panel, **H** hides/shows it and **R** resets the counters.
+7. Enjoy
 
 ##  Enabling and disabling individual mods
 
 Open `KingdomLoaderConfig.lua` and change `enabled = true` to `false` for the mod you want to turn off. Save and restart the game.
+```
+-- Array order determines initialization and callback order.
+return {
+    {name="EHcamp", enabled=true},
+    {name="hero_damage_overlay", enabled=false},
+}
+```
 
+<<<<<<< HEAD
 ##  Using the mods
+=======
+
+## 🎮 Additional Mod Information
+>>>>>>> b8d4ccad353ab1d400d21b8073aeeedc8fb40635
 
 ### EHcamp
 
 - **Campaign mode**: increases the hero limit from 2 to 3 (adds a 3rd slot in the Hero Room).
 - **Hero Party mode**: increases the hero limit from 4 to 6 (adds slots 05 and 06 to the equipped heroes).
-- Works on desktop (PC-Steam) only.
 - Hero Party slots 05/06 showing locked while the hero is not unlocked yet is expected; they are filled automatically once the hero is unlocked.
 - **Unequip buttons (✕):** each of the *extra* slots (campaign slot 03, Hero Party slots 05 and 06) now has a small ✕ button. Clicking it removes that hero from the save immediately — no confirmation popup. This lets you return your save to the vanilla layout (2 campaign heroes / 4 Hero Party heroes) entirely from inside the game. Slots you empty this way will not be auto-filled again unless you re-equip a hero via the normal roster flow.
 
@@ -70,6 +87,7 @@ The panel appears automatically during battles. It can be **dragged** by its top
 | Hide / show the panel | **H** key or **right-click** |
 | Reset the current match's counters | **R** key (only on the "Live" tab) |
 | Browse previous matches | **← →** arrows at the top of the panel |
+<img width="2559" height="1440" alt="image" src="https://github.com/user-attachments/assets/366011b6-fdb2-4473-a316-7845bd31066c" />
 
 > **Note:** the history only exists while the game is open. Closing the game clears it.
 
