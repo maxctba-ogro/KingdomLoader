@@ -2,6 +2,10 @@
 
 **Kingdom Loader** is a *modloader* for **Kingdom Rush 6: Genesis (PC)** — game version 3.00.018.
 
+- Works on desktop (PC-Steam) only.
+- Developed for Kingdom Rush 6: Genesis 3.00.018**
+
+
 It is a single package that you install once in the game's folder, and it automatically loads its mods every time the game starts. Without it, each mod would need to be installed and managed separately.
 
 Kingdom Loader comes **bundled with 2 mods**:
@@ -56,7 +60,6 @@ return {
 
 - **Campaign mode**: increases the hero limit from 2 to 3 (adds a 3rd slot in the Hero Room).
 - **Hero Party mode**: increases the hero limit from 4 to 6 (adds slots 05 and 06 to the equipped heroes).
-- Works on desktop (PC-Steam) only.
 - Hero Party slots 05/06 showing locked while the hero is not unlocked yet is expected; they are filled automatically once the hero is unlocked.
 
 <img width="1920" height="1080" alt="HeroRoom" src="https://github.com/user-attachments/assets/17f3a54f-94f7-4308-b65b-85afaaaf5a5b" />
