@@ -13,7 +13,7 @@ Kingdom Loader comes **bundled with 2 mods**:
 
 ---
 
-## 📥 Installation
+##  Installation
 
 1. Close the game.
 2. Press `Win+R`, type `%APPDATA%\kingdom_rush_genesis` and press Enter.
@@ -36,11 +36,11 @@ Kingdom Loader comes **bundled with 2 mods**:
 
 To confirm: the campaign should show 3 hero slots (EHcamp), and a damage panel appears during battles (Hero Damage Overlay). In the panel, **H** hides/shows it and **R** resets the counters.
 
-## ⚙️ Enabling and disabling individual mods
+##  Enabling and disabling individual mods
 
 Open `KingdomLoaderConfig.lua` and change `enabled = true` to `false` for the mod you want to turn off. Save and restart the game.
 
-## 🎮 Using the mods
+##  Using the mods
 
 ### EHcamp
 
@@ -48,6 +48,7 @@ Open `KingdomLoaderConfig.lua` and change `enabled = true` to `false` for the mo
 - **Hero Party mode**: increases the hero limit from 4 to 6 (adds slots 05 and 06 to the equipped heroes).
 - Works on desktop (PC-Steam) only.
 - Hero Party slots 05/06 showing locked while the hero is not unlocked yet is expected; they are filled automatically once the hero is unlocked.
+- **Unequip buttons (✕):** each of the *extra* slots (campaign slot 03, Hero Party slots 05 and 06) now has a small ✕ button. Clicking it removes that hero from the save immediately — no confirmation popup. This lets you return your save to the vanilla layout (2 campaign heroes / 4 Hero Party heroes) entirely from inside the game. Slots you empty this way will not be auto-filled again unless you re-equip a hero via the normal roster flow.
 
 <img width="1920" height="1080" alt="HeroRoom" src="https://github.com/user-attachments/assets/17f3a54f-94f7-4308-b65b-85afaaaf5a5b" />
 
@@ -72,16 +73,15 @@ The panel appears automatically during battles. It can be **dragged** by its top
 
 > **Note:** the history only exists while the game is open. Closing the game clears it.
 
-## 🗑️ Uninstallation
+##  Uninstallation
 
 1. Close the game.
-2. In `settings.lua`, restore the `custom_script` line to its previous value (or remove the line if the game had none).
-3. Delete from the `%APPDATA%\kingdom_rush_genesis\` folder:
+2. **If you used EHcamp:** open the Hero Room and the Hero Party popup, and click the ✕ button on the 3rd campaign slot and the 5th/6th Hero Party slots to remove the extra heroes from your save. (This step is optional but recommended — it leaves your save in a vanilla-clean state.)
+3. In `settings.lua`, restore the `custom_script` line to its previous value (or remove the line if the game had none).
+4. Delete from the `%APPDATA%\kingdom_rush_genesis\` folder:
    - `KingdomLoader.lua`
    - `KingdomLoaderConfig.lua`
    - the `mods\` folder
-
-> **Important (EHcamp):** saves created with EHcamp may keep the 3rd campaign hero and the 5th/6th Hero Party heroes, which the vanilla game cannot unequip. To trim the saves back to 2 campaign heroes / 4 Hero Party heroes, follow the cleanup steps from the [EHcamp repository](https://github.com/maxctba-ogro/EHcamp) (use its `EHcamp_cleanup.lua` helper).
 
 ## 🐛 Troubleshooting
 
