@@ -92,7 +92,19 @@ The panel appears automatically during battles. It can be **dragged** by its top
    - `KingdomLoaderConfig.lua`
    - the `mods\` folder
 
-> **Important (EHcamp):** saves created with EHcamp may keep the 3rd campaign hero and the 5th/6th Hero Party heroes, which the vanilla game cannot unequip. To trim the saves back to 2 campaign heroes / 4 Hero Party heroes, follow the cleanup steps from the [EHcamp repository](https://github.com/maxctba-ogro/EHcamp) (use its `EHcamp_cleanup.lua` helper).
+> **Important/Troubleshooting (EHcamp):** saves created with EHcamp may keep the 3rd campaign hero and the 5th/6th Hero Party heroes, which the vanilla game cannot unequip. To trim the saves back to 2 campaign heroes / 4 Hero Party heroes, follow the cleanup steps(use its `EHcamp_cleanup.lua` helper).: 
+
+1. Close the game.
+2. **Clean the save files first** (recommended): the vanilla game cannot unequip extra heroes, so saves created with EHcamp keep the 3rd campaign hero and the 5th/6th Hero Party heroes unless trimmed:
+   1. Back up `slot_*.lua` files in `%APPDATA%\kingdom_rush_genesis\`.
+   2. Copy `EHcamp_cleanup.lua` to `%APPDATA%\kingdom_rush_genesis\`.
+   3. In `settings.lua`, change the line to `["custom_script"] = "EHcamp_cleanup";`.
+   4. Launch the game once, wait for the map/title screen to load, then close it. The helper trims each existing slot to 2 campaign heroes and 4 Hero Party heroes and writes `EHcamp_cleanup_report.txt`.
+3. In `settings.lua`, **remove the `["custom_script"] = "...";` line**.
+4. Delete from `%APPDATA%\kingdom_rush_genesis\`:
+   - `EHcamp.lua`
+   - `EHcamp_cleanup.lua`
+5. Launch the game — returns to the original 2-hero campaign / 4-hero Hero Party behavior.
 
 ## 🐛 Troubleshooting
 
