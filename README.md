@@ -22,10 +22,13 @@ Kingdom Loader comes **bundled with 2 mods**:
 
 ```
 %APPDATA%\kingdom_rush_genesis\
-|   KingdomLoader.lua
-|   KingdomLoaderConfig.lua
-|   mods\
-|   settings.lua
+├── mods
+│   ├── EHcamp.lua
+│   └── hero_damage_overlay.lua
+├── KingdomLoader.lua
+├── KingdomLoaderConfig.lua
+├── settings.lua
+└── Other files.*
 ```
 
 5. Open `settings.lua` in a text editor and find the `custom_script` line:
@@ -33,14 +36,21 @@ Kingdom Loader comes **bundled with 2 mods**:
    - If it doesn't, add `["custom_script"] = "KingdomLoader";` inside the `obj1` table.
    - There must be **exactly one** `custom_script` line.
 6. Launch the game. That's it — both mods are now active.
-
-To confirm: the campaign should show 3 hero slots (EHcamp), and a damage panel appears during battles (Hero Damage Overlay). In the panel, **H** hides/shows it and **R** resets the counters.
+7. Enjoy
 
 ## ⚙️ Enabling and disabling individual mods
 
 Open `KingdomLoaderConfig.lua` and change `enabled = true` to `false` for the mod you want to turn off. Save and restart the game.
+```
+-- Array order determines initialization and callback order.
+return {
+    {name="EHcamp", enabled=true},
+    {name="hero_damage_overlay", enabled=false},
+}
+```
 
-## 🎮 Using the mods
+
+## 🎮 Additional Mod Information
 
 ### EHcamp
 
