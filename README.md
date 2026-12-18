@@ -53,12 +53,7 @@ return {
 }
 ```
 
-<<<<<<< HEAD
 ##  Using the mods
-=======
-
-## 🎮 Additional Mod Information
->>>>>>> b8d4ccad353ab1d400d21b8073aeeedc8fb40635
 
 ### EHcamp
 
