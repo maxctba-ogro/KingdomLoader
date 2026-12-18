@@ -70,6 +70,7 @@ The panel appears automatically during battles. It can be **dragged** by its top
 | Reset the current match's counters | **R** key (only on the "Live" tab) |
 | Browse previous matches | **← →** arrows at the top of the panel |
 <img width="2559" height="1440" alt="image" src="https://github.com/user-attachments/assets/366011b6-fdb2-4473-a316-7845bd31066c" />
+
 > **Note:** the history only exists while the game is open. Closing the game clears it.
 
 ## 🗑️ Uninstallation
