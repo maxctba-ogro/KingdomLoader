@@ -1,24 +1,24 @@
 # Kingdom Loader
 
-**Kingdom Loader** é um *modloader* para **Kingdom Rush 6: Genesis (PC)** — versão do jogo 3.00.018.
+**Kingdom Loader** is a *modloader* for **Kingdom Rush 6: Genesis (PC)** — game version 3.00.018.
 
-Ele é um único arquivo que você instala uma vez na pasta do jogo e que passa a carregar os mods automaticamente quando o jogo abre. Sem ele, cada mod precisaria ser instalado e gerenciado separadamente.
+It is a single package that you install once in the game's folder, and it automatically loads its mods every time the game starts. Without it, each mod would need to be installed and managed separately.
 
-O Kingdom Loader já vem **embutido com 2 mods**:
+Kingdom Loader comes **bundled with 2 mods**:
 
-| Mod | O que faz |
+| Mod | What it does |
 |---|---|
-| **EHcamp** | Aumenta o limite de heróis: 2 → 3 na campanha e 4 → 6 no Hero Party. Veja o guia completo em [`mods/EHcamp_README.md`](mods/EHcamp_README.md). |
-| **Hero Damage Overlay** | Mostra um painel com o dano causado por cada herói e habilidade, em tempo real, durante as batalhas. Veja [`mods/hero_damage_overlay_README.md`](mods/hero_damage_overlay_README.md). |
+| **EHcamp** | Increases the hero limit: 2 → 3 in Campaign and 4 → 6 in Hero Party. |
+| **Hero Damage Overlay** | Shows an on-screen panel with the damage dealt by each hero and ability, in real time. |
 
 ---
 
-## 📥 Instalação
+## 📥 Installation
 
-1. Feche o jogo.
-2. Pressione `Win+R`, digite `%APPDATA%\kingdom_rush_genesis` e pressione Enter.
-3. **Faça uma cópia do arquivo `settings.lua`** (é por ele que a remoção é feita depois).
-4. Extraia o conteúdo do pacote do Kingdom Loader nessa pasta. Ao final, `KingdomLoader.lua`, `KingdomLoaderConfig.lua` e a pasta `mods` devem estar ao lado de `settings.lua`:
+1. Close the game.
+2. Press `Win+R`, type `%APPDATA%\kingdom_rush_genesis` and press Enter.
+3. **Make a copy of `settings.lua`** (you will use it to uninstall later).
+4. Extract the Kingdom Loader package into that folder. When done, `KingdomLoader.lua`, `KingdomLoaderConfig.lua` and the `mods` folder must sit next to `settings.lua`:
 
 ```
 %APPDATA%\kingdom_rush_genesis\
@@ -28,29 +28,64 @@ O Kingdom Loader já vem **embutido com 2 mods**:
 |   settings.lua
 ```
 
-5. Abra `settings.lua` num editor de texto e localize a linha `custom_script`:
-   - Se ela já existe, troque o valor dela para `"KingdomLoader"`.
-   - Se não existe, adicione `["custom_script"] = "KingdomLoader";` dentro da tabela `obj1`.
-   - Deve existir **apenas uma** linha `custom_script`.
-6. Abra o jogo. Pronto — os dois mods já estão ativos.
+5. Open `settings.lua` in a text editor and find the `custom_script` line:
+   - If it already exists, change its value to `"KingdomLoader"`.
+   - If it doesn't, add `["custom_script"] = "KingdomLoader";` inside the `obj1` table.
+   - There must be **exactly one** `custom_script` line.
+6. Launch the game. That's it — both mods are now active.
 
-Para conferir: na campanha deve haver 3 espaços de herói (EHcamp), e durante uma batalha aparece o painel de dano (Hero Damage Overlay). No painel, **H** oculta/mostra e **R** zera a contagem.
+To confirm: the campaign should show 3 hero slots (EHcamp), and a damage panel appears during battles (Hero Damage Overlay). In the panel, **H** hides/shows it and **R** resets the counters.
 
-## ⚙️ Ligando e desligando mods individualmente
+## ⚙️ Enabling and disabling individual mods
 
-Abra `KingdomLoaderConfig.lua` e altere `enabled = true` para `false` no mod que quiser desligar. Salve e reinicie o jogo.
+Open `KingdomLoaderConfig.lua` and change `enabled = true` to `false` for the mod you want to turn off. Save and restart the game.
 
-## 🗑️ Desinstalação
+## 🎮 Using the mods
 
-1. Feche o jogo.
-2. Em `settings.lua`, devolva a linha `custom_script` ao valor anterior (ou remova a linha, se o jogo não tinha nenhuma).
-3. Apague da pasta `%APPDATA%\kingdom_rush_genesis\`:
+### EHcamp
+
+- **Campaign mode**: increases the hero limit from 2 to 3 (adds a 3rd slot in the Hero Room).
+- **Hero Party mode**: increases the hero limit from 4 to 6 (adds slots 05 and 06 to the equipped heroes).
+- Works on desktop (PC-Steam) only.
+- Hero Party slots 05/06 showing locked while the hero is not unlocked yet is expected; they are filled automatically once the hero is unlocked.
+
+<img width="1920" height="1080" alt="HeroRoom" src="https://github.com/user-attachments/assets/17f3a54f-94f7-4308-b65b-85afaaaf5a5b" />
+
+<img width="1920" height="1080" alt="HeroParty" src="https://github.com/user-attachments/assets/97977ce0-6a4b-404c-90b3-2e2b2b11c6ee" />
+
+### Hero Damage Overlay
+
+Shows a panel during battles with the **damage dealt by each hero**, broken down by ability:
+
+- **Real time**: tracks the current match as it happens ("Live").
+- **History**: keeps the last matches — the current one + the 2 previous ones. Use the **← → arrows** at the top of the panel to browse them. Each match is labeled with the level and its outcome (victory, defeat or interrupted).
+- **By ability**: splits damage between auto-attack, skills, ultimate, talents and other damage.
+- **Columns**: hits, total damage and percentage of overall damage.
+
+The panel appears automatically during battles. It can be **dragged** by its top bar and **resized** by its bottom-right corner.
+
+| Action | How |
+|---|---|
+| Hide / show the panel | **H** key or **right-click** |
+| Reset the current match's counters | **R** key (only on the "Live" tab) |
+| Browse previous matches | **← →** arrows at the top of the panel |
+
+> **Note:** the history only exists while the game is open. Closing the game clears it.
+
+## 🗑️ Uninstallation
+
+1. Close the game.
+2. In `settings.lua`, restore the `custom_script` line to its previous value (or remove the line if the game had none).
+3. Delete from the `%APPDATA%\kingdom_rush_genesis\` folder:
    - `KingdomLoader.lua`
    - `KingdomLoaderConfig.lua`
-   - a pasta `mods\`
+   - the `mods\` folder
 
-> **Atenção:** se você usou o EHcamp, os salvamentos feitos com ele podem manter o 3º herói da campanha e os heróis 05/06 do Hero Party, que o jogo original não consegue remover. O passo a passo para limpar os salvamentos está no tópico de desinstalação do [`mods/EHcamp_README.md`](mods/EHcamp_README.md).
+> **Important (EHcamp):** saves created with EHcamp may keep the 3rd campaign hero and the 5th/6th Hero Party heroes, which the vanilla game cannot unequip. To trim the saves back to 2 campaign heroes / 4 Hero Party heroes, follow the cleanup steps from the [EHcamp repository](https://github.com/maxctba-ogro/EHcamp) (use its `EHcamp_cleanup.lua` helper).
 
-## 🐛 Problemas?
+## 🐛 Troubleshooting
 
-Verifique se os arquivos estão diretamente em `%APPDATA%\kingdom_rush_genesis\` e se existe apenas uma linha `custom_script` em `settings.lua`. Se o problema persistir, abra uma Issue descrevendo o que aconteceu e a versão do jogo.
+- Mod not loading? Make sure the files are directly in `%APPDATA%\kingdom_rush_genesis\` and that `settings.lua` has exactly **one** `custom_script` line.
+- Damage panel stuck on "Waiting for damage..."? That is normal until some hero deals damage.
+- Some damage shows under "Other damage" or is credited to the wrong hero? Some game effects don't report their source; the mod makes the best possible guess in those cases. Open an Issue with the level and the heroes used to help fix it.
+- Found a bug or a game-update incompatibility? Open an Issue with your game version and a description of the problem.
