@@ -21,6 +21,7 @@ kingdom_rush_genesis/
 ├── settings.lua
 ├── KingdomLoader.lua
 ├── KingdomLoaderConfig.lua
+├── LICENSE
 └── mods/
     ├── EHcamp.lua
     └── hero_damage_overlay.lua
@@ -103,6 +104,10 @@ return M
 
 Add `{ name = "example", enabled = true },` inside the list in `KingdomLoaderConfig.lua`. Restart the game. The loader calls mods in configuration order. Available callbacks are `init`, `game_start`, `update`, `draw`, `keypressed`, `mousepressed` and `gamepadpressed`.
 
----
+## License
+
+The original code in Kingdom Loader, EHcamp and Hero Damage Overlay is available under the [MIT License](LICENSE). You may use, modify and redistribute it, including commercially. Keep the copyright and permission notices in all copies or substantial portions of the software.
+
+The license does not cover Kingdom Rush 6: Genesis, its assets or third-party code. Those rights remain with their respective owners.
 
 Kingdom Loader is an independent community project. It is not affiliated with or endorsed by Ironhide Game Studio.
