@@ -1,104 +1,108 @@
 # Kingdom Loader
 
-**Kingdom Loader** is a *modloader* for **Kingdom Rush 6: Genesis (PC)** — game version 3.00.018.
+Kingdom Loader loads Lua mods automatically when you start **Kingdom Rush 6: Genesis**. The two included mods work independently, so you can enable either one or both.
 
-- Works on desktop (PC-Steam) only.
-- Developed for Kingdom Rush 6: Genesis 3.00.018**
+**Compatibility** · Windows PC (Steam), game version **3.00.018**. Other versions may change the game files or interfaces the mods rely on.
 
+| Included mod | What changes |
+| --- | --- |
+| [EHcamp](#ehcamp) | Equip up to 3 heroes in Campaign and 6 in Hero Party. |
+| [Hero Damage Overlay](#hero-damage-overlay) | See damage and hit counts by hero and ability during battle. |
 
-It is a single package that you install once in the game's folder, and it automatically loads its mods every time the game starts. Without it, each mod would need to be installed and managed separately.
+## Download and install
 
-Kingdom Loader comes **bundled with 2 mods**:
+1. Open [Releases](https://github.com/maxctba-ogro/KingdomLoader/releases). For v0.1.0, download **KingdomLoader-v0.1.0.zip** under **Assets**. The automatic source archives include extra project files.
+2. Close the game. Press **Win + R**, enter `%APPDATA%\kingdom_rush_genesis` and press **Enter**.
+3. **Back up the entire folder** somewhere else before installing. It contains your settings and saved games. EHcamp writes team changes to your save.
+4. Extract the ZIP directly into that folder. Check that these files sit alongside your existing `settings.lua`.
 
-| Mod | What it does |
-|---|---|
-| **EHcamp** | Increases the hero limit: 2 → 3 in Campaign and 4 → 6 in Hero Party. |
-| **Hero Damage Overlay** | Shows an on-screen panel with the damage dealt by each hero and ability, in real time. |
-
----
-
-##  Installation
-
-1. Close the game.
-2. Press `Win+R`, type `%APPDATA%\kingdom_rush_genesis` and press Enter.
-3. **Make a copy of `settings.lua`** (you will use it to uninstall later).
-4. Extract the Kingdom Loader package into that folder. When done, `KingdomLoader.lua`, `KingdomLoaderConfig.lua` and the `mods` folder must sit next to `settings.lua`:
-
-```
-%APPDATA%\kingdom_rush_genesis\
-├── mods
-│   ├── EHcamp.lua
-│   └── hero_damage_overlay.lua
+```text
+kingdom_rush_genesis/
+├── settings.lua
 ├── KingdomLoader.lua
 ├── KingdomLoaderConfig.lua
-├── settings.lua
-└── Other files.*
+└── mods/
+    ├── EHcamp.lua
+    └── hero_damage_overlay.lua
 ```
 
-5. Open `settings.lua` in a text editor and find the `custom_script` line:
-   - If it already exists, change its value to `"KingdomLoader"`.
-   - If it doesn't, add `["custom_script"] = "KingdomLoader";` inside the `obj1` table.
-   - There must be **exactly one** `custom_script` line.
-6. Launch the game. That's it — both mods are now active.
-7. Enjoy
+5. Open `settings.lua` in a text editor. Inside the `obj1` table, replace the existing `custom_script` entry or add it if missing. Keep exactly one entry. If another script was configured, save its previous value for uninstallation.
 
-##  Enabling and disabling individual mods
+   ```lua
+   ["custom_script"] = "KingdomLoader";
+   ```
 
-Open `KingdomLoaderConfig.lua` and change `enabled = true` to `false` for the mod you want to turn off. Save and restart the game.
-```
--- Array order determines initialization and callback order.
+6. Save the file and launch the game. With both mods enabled, you should see a third slot in the Hero Room and a damage panel during battle.
+
+## Enable or disable mods
+
+Close the game and edit `KingdomLoaderConfig.lua`. Set each mod's `enabled` flag to `true` or `false`, then save and restart. Both mods ship enabled. This example keeps only EHcamp active.
+
+```lua
 return {
-    {name="EHcamp", enabled=true},
-    {name="hero_damage_overlay", enabled=false},
+    { name = "EHcamp", enabled = true },
+    { name = "hero_damage_overlay", enabled = false },
 }
 ```
 
-##  Using the mods
+Before disabling EHcamp, [remove extra heroes](#uninstall) if you want to restore the original team sizes. Disabling a mod leaves saved team changes in place.
 
-### EHcamp
+## EHcamp
 
-- **Campaign mode**: increases the hero limit from 2 to 3 (adds a 3rd slot in the Hero Room).
-- **Hero Party mode**: increases the hero limit from 4 to 6 (adds slots 05 and 06 to the equipped heroes).
-- Hero Party slots 05/06 showing locked while the hero is not unlocked yet is expected; they are filled automatically once the hero is unlocked.
-- **Unequip buttons (✕):** each of the *extra* slots (campaign slot 03, Hero Party slots 05 and 06) now has a small ✕ button. Clicking it removes that hero from the save immediately — no confirmation popup. This lets you return your save to the vanilla layout (2 campaign heroes / 4 Hero Party heroes) entirely from inside the game. Slots you empty this way will not be auto-filled again unless you re-equip a hero via the normal roster flow.
+- **Campaign** adds a third slot to the Hero Room. The original limit is two heroes.
+- **Hero Party** expands the team from four to six. Extra heroes can fill the new slots automatically as you unlock them.
 
-<img width="1920" height="1080" alt="HeroRoom" src="https://github.com/user-attachments/assets/17f3a54f-94f7-4308-b65b-85afaaaf5a5b" />
+Use the small removal button on an extra slot to unequip a hero. **The change saves immediately without confirmation.** Removing hero 5 from a full party moves hero 6 into slot 5. The party stays at five until you equip another hero.
 
-<img width="1920" height="1080" alt="HeroParty" src="https://github.com/user-attachments/assets/97977ce0-6a4b-404c-90b3-2e2b2b11c6ee" />
+<img width="1920" height="1080" alt="Hero Room with three campaign slots" src="https://github.com/user-attachments/assets/17f3a54f-94f7-4308-b65b-85afaaaf5a5b" />
 
-### Hero Damage Overlay
+<img width="1920" height="1080" alt="Hero Party with six equipped slots" src="https://github.com/user-attachments/assets/97977ce0-6a4b-404c-90b3-2e2b2b11c6ee" />
 
-Shows a panel during battles with the **damage dealt by each hero**, broken down by ability:
+## Hero Damage Overlay
 
-- **Real time**: tracks the current match as it happens ("Live").
-- **History**: keeps the last matches — the current one + the 2 previous ones. Use the **← → arrows** at the top of the panel to browse them. Each match is labeled with the level and its outcome (victory, defeat or interrupted).
-- **By ability**: splits damage between auto-attack, skills, ultimate, talents and other damage.
-- **Columns**: hits, total damage and percentage of overall damage.
+The panel shows total damage, hit counts and each attack's share of all recorded hero damage. Expand your view by dragging the bottom-right corner, or move the panel by dragging its header.
 
-The panel appears automatically during battles. It can be **dragged** by its top bar and **resized** by its bottom-right corner.
+| Action | Control |
+| --- | --- |
+| Show or hide the panel | **H** or middle mouse button |
+| Reset counters for the current unfinished battle | **R** while viewing Live |
+| Browse the current battle and the two previous runs | Click the **←** and **→** buttons in the header |
 
-| Action | How |
-|---|---|
-| Hide / show the panel | **H** key or **right-click** |
-| Reset the current match's counters | **R** key (only on the "Live" tab) |
-| Browse previous matches | **← →** arrows at the top of the panel |
-<img width="2559" height="1440" alt="image" src="https://github.com/user-attachments/assets/366011b6-fdb2-4473-a316-7845bd31066c" />
+Damage tracking continues while the panel is hidden. The history shows the level and outcome of each run, including interrupted battles. Closing the game clears the history.
 
-> **Note:** the history only exists while the game is open. Closing the game clears it.
+<img width="2559" height="1440" alt="Damage panel showing hits and damage by hero and ability" src="https://github.com/user-attachments/assets/366011b6-fdb2-4473-a316-7845bd31066c" />
 
-##  Uninstallation
+## Uninstall
 
-1. Close the game.
-2. **If you used EHcamp:** open the Hero Room and the Hero Party popup, and click the ✕ button on the 3rd campaign slot and the 5th/6th Hero Party slots to remove the extra heroes from your save. (This step is optional but recommended — it leaves your save in a vanilla-clean state.)
-3. In `settings.lua`, restore the `custom_script` line to its previous value (or remove the line if the game had none).
-4. Delete from the `%APPDATA%\kingdom_rush_genesis\` folder:
-   - `KingdomLoader.lua`
-   - `KingdomLoaderConfig.lua`
-   - the `mods\` folder
+1. While EHcamp is still enabled, open each affected save. In the Hero Room, remove hero 3. In Hero Party, remove hero 6 and then hero 5 if equipped. Skip this step if you never used the extra slots.
+2. Close the game.
+3. In `settings.lua`, restore the previous `custom_script` value. If there was no entry before installation, remove it.
+4. Remove `KingdomLoader.lua`, `KingdomLoaderConfig.lua`, `mods/EHcamp.lua` and `mods/hero_damage_overlay.lua`. Keep any unrelated files in the folder.
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
-- Mod not loading? Make sure the files are directly in `%APPDATA%\kingdom_rush_genesis\` and that `settings.lua` has exactly **one** `custom_script` line.
-- Damage panel stuck on "Waiting for damage..."? That is normal until some hero deals damage.
-- Some damage shows under "Other damage" or is credited to the wrong hero? Some game effects don't report their source; the mod makes the best possible guess in those cases. Open an Issue with the level and the heroes used to help fix it.
-- Found a bug or a game-update incompatibility? Open an Issue with your game version and a description of the problem.
+- **Neither mod loads.** Check for a nested folder after extraction. Both loader files must be next to `settings.lua`. Verify the single `custom_script` entry and the flags in `KingdomLoaderConfig.lua`.
+- **The panel says “Waiting for damage...”** The counters start when a hero deals damage. Press **H** if the panel is hidden.
+- **Damage appears under “Other damage” or the wrong hero.** Some effects omit their source. The overlay uses available game data to estimate attribution.
+
+[Report an issue](https://github.com/maxctba-ogro/KingdomLoader/issues/new) with your game version, loader version, enabled mods and steps to reproduce the problem. For damage reports, include the level, heroes and ability involved.
+
+## Add a custom mod
+
+Create `mods/example.lua` with a Lua table that implements the callbacks you need. This example counts battle starts during the current session.
+
+```lua
+local M = { battles = 0 }
+
+function M:game_start(store)
+    self.battles = self.battles + 1
+end
+
+return M
+```
+
+Add `{ name = "example", enabled = true },` inside the list in `KingdomLoaderConfig.lua`. Restart the game. The loader calls mods in configuration order. Available callbacks are `init`, `game_start`, `update`, `draw`, `keypressed`, `mousepressed` and `gamepadpressed`.
+
+---
+
+Kingdom Loader is an independent community project. It is not affiliated with or endorsed by Ironhide Game Studio.
