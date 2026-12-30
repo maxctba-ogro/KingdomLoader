@@ -40,8 +40,6 @@ The panel shows total damage, hit counts and each attack's share of all recorded
 
 Damage tracking continues while the panel is hidden. The history shows the level and outcome of each run, including interrupted battles. Closing the game clears the history.
 
-<img width="2559" height="1440" alt="Damage panel showing hits and damage by hero and ability" src="https://github.com/user-attachments/assets/366011b6-fdb2-4473-a316-7845bd31066c" />
-
 ### Battle cheat
 
 Press **F11** once for each 300 gold you want to add to the current battle.
