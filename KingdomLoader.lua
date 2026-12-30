@@ -22,12 +22,43 @@ local function dispatch(event, ...)
 	end
 end
 
+local function watch_entities()
+	for _, entry in ipairs(loader.mods) do
+		if not entry.error and entry.mod.entities_loaded then
+			local db = require("entity_db")
+			local original_load = db.load
+			local function after_load(self, ...)
+				dispatch("entities_loaded", self)
+				return ...
+			end
+			function db:load(...)
+				return after_load(self, original_load(self, ...))
+			end
+			-- The custom script may start after the initial database load.
+			if db.entities and next(db.entities) then
+				dispatch("entities_loaded", db)
+			end
+			return
+		end
+	end
+end
+
 local function on_game_start(store)
 	dispatch("game_start", store)
 	if hooked_game == game then
 		return
 	end
 	hooked_game = game
+	local original_destroy = game.destroy
+	if original_destroy then
+		function game:destroy(...)
+			local function after_destroy(...)
+				dispatch("game_end")
+				return ...
+			end
+			return after_destroy(original_destroy(self, ...))
+		end
+	end
 	local original_draw = game.draw
 	function game:draw(...)
 		original_draw(self, ...)
@@ -74,6 +105,7 @@ function loader:init()
 	preserve_settings()
 	signal.register("game-start", on_game_start)
 	dispatch("init")
+	watch_entities()
 	custom_script = self
 end
 
@@ -86,3 +118,4 @@ end
 
 custom_script = loader
 return loader
+
